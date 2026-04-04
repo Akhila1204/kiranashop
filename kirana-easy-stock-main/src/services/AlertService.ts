@@ -11,7 +11,7 @@ export class AlertService {
       if (!p) continue;
 
       const threshold = p.minStockThreshold || 5;
-      
+
       // If quantity drops below or matches the threshold, trigger the warning
       if (p.quantity <= threshold) {
         try {
@@ -19,7 +19,7 @@ export class AlertService {
           console.log("Triggering Alert: ", message);
 
           // We send this to our backend SMS dispatcher (`server.js`)
-          await fetch('http://localhost:3001/api/send-alert', {
+          await fetch('https://kiranashop-jc7h.onrender.com/api/send-alert', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ phone, message })

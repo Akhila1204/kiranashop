@@ -105,7 +105,7 @@ export default function Login() {
       const newOtp = generateRandomOtp();
       
       try {
-        const response = await fetch('http://localhost:3001/api/send-otp', {
+        const response = await fetch('https://kiranashop-jc7h.onrender.com/api/send-otp', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ phone: actualPhone, otp: newOtp })
