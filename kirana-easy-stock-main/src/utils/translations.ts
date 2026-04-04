@@ -9,6 +9,8 @@ const translations: Record<string, Record<Language, string>> = {
 
   // Home
   welcomeBack: { en: 'Welcome back!', hi: 'वापस स्वागत है!', te: 'తిరిగి స్వాగతం!' },
+  currentLocation: { en: 'Current Location', hi: 'वर्तमान स्थान', te: 'ప్రస్తుత స్థానం' },
+  gmritLocation: { en: 'GMRIT ▾', hi: 'GMRIT ▾', te: 'GMRIT ▾' },
   totalProducts: { en: 'Total Products', hi: 'कुल उत्पाद', te: 'మొత్తం ఉత్పత్తులు' },
   lowStock: { en: 'Low Stock', hi: 'कम स्टॉक', te: 'తక్కువ స్టాక్' },
   expiringSoon: { en: 'Expiring Soon', hi: 'जल्दी एक्सपायर', te: 'త్వరలో గడువు' },
@@ -55,6 +57,25 @@ const translations: Record<string, Record<Language, string>> = {
   perDay: { en: '/day', hi: '/दिन', te: '/రోజు' },
 
   // Common
+  pointOfSale: { en: 'Point of Sale', hi: 'पॉइंट ऑफ़ सेल', te: 'పాయింట్ ఆఫ్ సేల్' },
+  advancedAnalytics: { en: 'Advanced Business Insights', hi: 'उन्नत व्यापार अंतर्दृष्टि', te: 'అధునాతన వ్యాపార అంతర్దృష్టులు' },
+  currentBill: { en: 'Current Bill', hi: 'वर्तमान बिल', te: 'ప్రస్తుత బిల్లు' },
+  generateBillAndPay: { en: 'Generate Bill (₹{total})', hi: 'बिल जनरेट करें (₹{total})', te: 'బిల్లును రూపొందించండి (₹{total})' },
+  tapToAdd: { en: 'Tap products to add to bill', hi: 'बिल में जोड़ने के लिए उत्पादों पर टैप करें', te: 'బిల్లులో జోడించడానికి ఉత్పత్తులను నొక్కండి' },
+  billGenerated: { en: 'Bill Generated ✅', hi: 'बिल जनरेट हुआ ✅', te: 'బిల్లు రూపొందించబడింది ✅' },
+  stockReducedMsg: { en: 'Stock for {count} items successfully reduced!', hi: '{count} वस्तुओं का स्टॉक कम हो गया!', te: '{count} వస్తువుల స్టాక్ విజయవంతంగా తగ్గించబడింది!' },
+  insufficientStock: { en: 'Insufficient Stock', hi: 'अपर्याप्त स्टॉक', te: 'సరిపోని స్టాక్' },
+  maxStockReached: { en: 'Max Stock Reached', hi: 'अधिकतम स्टॉक हो गया', te: 'గరిష్ట స్టాక్ చేరుకుంది' },
+  weeklyOrders: { en: 'Weekly Orders', hi: 'साप्ताहिक ऑर्डर', te: 'వారపు ఆర్డర్లు' },
+  transactions: { en: 'Transactions', hi: 'लेन-देन', te: 'లావాదేవీలు' },
+  businessInsights: { en: 'Business Insights', hi: 'व्यापार अंतर्दृष्टि', te: 'వ్యాపార అంతర్దృష్టులు' },
+  topSellingItems: { en: 'Top Selling Items', hi: 'सबसे ज्यादा बिकने वाली वस्तुएं', te: 'ఎక్కువగా అమ్ముడైన వస్తువులు' },
+  unitsSold: { en: 'units sold', hi: 'इकाइयाँ बिकीं', te: 'యూనిట్లు అమ్ముడయ్యాయి' },
+  netProfit: { en: 'Net Profit', hi: 'शुद्ध लाभ', te: 'నికర లాభం' },
+  totalRevenue: { en: 'Total Revenue', hi: 'कुल राजस्व', te: 'మొత్తం ఆదాయం' },
+  bestSellerAlert: { en: '{product} is your best-seller this week ({qty} units!).', hi: '{product} इस हफ़्ते आपका सबसे अधिक बिकने वाला उत्पाद है ({qty} इकाइयाँ!).', te: '{product} ఈ వారం మీ బెస్ట్ సెల్లర్ ({qty} యూనిట్లు!).' },
+  profitAlert: { en: 'Your business is scaling! You generated a net profit of ₹{profit} in just the last 7 days.', hi: 'लगातार वृद्धि! आपने पिछले 7 दिनों में ₹{profit} का शुद्ध लाभ कमाया है।', te: 'వ్యాపారం పెరుగుతోంది! గత 7 రోజుల్లో ₹{profit} నికర లాభం పొందారు.' },
+  slowMovingAlert: { en: '{product} is moving slowly. Consider placing it at the front of the store or offering a discount.', hi: '{product} धीमी गति से बिक रहा है। छूट देने पर विचार करें।', te: '{product} నెమ్మదిగా రన్ అవుతుంది. డిస్కౌంట్ ఇవ్వడం గురించి ఆలోచించండి.' },
   items: { en: 'items', hi: 'वस्तुएँ', te: 'వస్తువులు' },
   days: { en: 'days', hi: 'दिन', te: 'రోజులు' },
   logout: { en: 'Logout', hi: 'लॉग आउट', te: 'లాగ్ అవుట్' },
@@ -93,6 +114,13 @@ const translations: Record<string, Record<Language, string>> = {
   inStock: { en: 'in stock', hi: 'स्टॉक में', te: 'స్టాక్‌లో' },
   stockUpdated: { en: 'Stock updated!', hi: 'स्टॉक अपडेट हुआ!', te: 'స్టాక్ అప్‌డేట్ అయింది!' },
   products: { en: 'Products', hi: 'उत्पाद', te: 'ఉత్పత్తులు' },
+  
+  // Custom Dynamic Insights & Alerts
+  noSalesInsight: { en: 'Start recording sales to see smart insights here!', hi: 'यहाँ स्मार्ट अंतर्दृष्टि देखने के लिए बिक्री दर्ज करना शुरू करें!', te: 'స్మార్ట్ అంతర్దృష్టులను చూడటానికి అమ్మకాలను నమోదు చేయడం పారంభించండి!' },
+  topSellerInsight: { en: '{product} is the highest selling product overall with {qty} units sold.', hi: '{product} सबसे अधिक बिकने वाला उत्पाद है, जिसकी {qty} इकाइयाँ बिकी हैं।', te: '{product} అత్యధికంగా అమ్ముడైన ఉత్పత్తి, {qty} యూనిట్లు అమ్ముడయ్యాయి.' },
+  lowStockInsight: { en: 'You currently have {count} items running critically low on stock.', hi: 'आपके पास वर्तमान में {count} वस्तुओं का स्टॉक बहुत कम है।', te: 'ప్రస్తుతం {count} వస్తువులు స్టాక్‌లో చాలా తక్కువగా ఉన్నాయి.' },
+  promoMessage: { en: 'Fresh stock available! Visit today for best offers on {products}.', hi: 'ताजा स्टॉक उपलब्ध है! {products} पर बेहतरीन ऑफ़र के लिए आज ही पधारें।', te: 'కొత్త స్టాక్ అందుబాటులో ఉంది! {products} పై ఉత్తమ ఆఫర్ల కోసం ఈరోజే సందర్శించండి.' },
+  noPromo: { en: 'Fresh stock arrives soon! Stay tuned to Smart Kirana AI.', hi: 'ताजा स्टॉक जल्द ही आ रहा है! स्मार्ट किराना AI के साथ बने रहें।', te: 'కొత్త స్టాక్ త్వరలో వస్తుంది! స్మార్ట్ కిరాణా AI తో కనెక్ట్ అయి ఉండండి.' },
 };
 
 // Product name translations

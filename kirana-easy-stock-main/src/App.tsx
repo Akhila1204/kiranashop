@@ -12,6 +12,7 @@ import AddProduct from "./pages/AddProduct";
 import Sales from "./pages/Sales";
 import Alerts from "./pages/Alerts";
 import Profile from "./pages/Profile";
+import Analytics from "./pages/Analytics";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +39,7 @@ function AppRoutes() {
       <Route path="/sales" element={<Sales />} />
       <Route path="/alerts" element={<Alerts />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/analytics" element={<Analytics />} />
       <Route path="/login" element={<Navigate to="/" replace />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -77,15 +77,27 @@ export default function CategoryProducts() {
                 </div>
                 <div className="flex items-center justify-center gap-4 mt-3 pt-3 border-t border-border">
                   <button
-                    onClick={() => handleStockChange(p.id, -10)}
+                    onClick={() => handleStockChange(p.id, -5)}
                     disabled={p.quantity <= 0}
                     className="w-14 h-14 bg-danger/10 text-danger rounded-2xl flex items-center justify-center active:scale-90 transition-transform disabled:opacity-30"
                   >
                     <Minus size={24} />
                   </button>
-                  <span className="text-2xl font-bold text-foreground w-16 text-center">{p.quantity}</span>
+                  <input
+                    type="number"
+                    value={p.quantity || ''}
+                    onChange={(e) => {
+                      const val = parseInt(e.target.value);
+                      if (!isNaN(val) && val >= 0) {
+                        updateStock(p.id, val - p.quantity);
+                      } else if (e.target.value === '') {
+                        updateStock(p.id, -p.quantity);
+                      }
+                    }}
+                    className="text-2xl font-bold text-foreground w-20 text-center bg-transparent outline-none border-b-2 border-transparent focus:border-primary focus:bg-muted/30 rounded-lg transition-all"
+                  />
                   <button
-                    onClick={() => handleStockChange(p.id, 10)}
+                    onClick={() => handleStockChange(p.id, 5)}
                     className="w-14 h-14 bg-success/10 text-success rounded-2xl flex items-center justify-center active:scale-90 transition-transform"
                   >
                     <Plus size={24} />
